@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<title>Deploy ToyTalk: the checklist</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Deploy ToyTalk</h1>
+    <p class="lede">One step at a time, from the 13 Dec 2026 deploy. Do each step, then press <b>Yes, done</b> or <b>No, it failed</b>. Your progress and notes stay in this browser.</p>
+  </div>
+  <div class="server-pick" role="radiogroup" aria-label="Which server">
+    <button type="button" class="srv" data-srv="dev" role="radio">dev.toytalk.org<span>first</span></button>
+    <button type="button" class="srv" data-srv="prod" role="radio">toytalk.org<span>after dev passes</span></button>
+  </div>
+</header>
+
+<section class="fields" aria-label="Your details">
+  <label>Release tag <input id="f-TAG" placeholder="v2.0.0" autocomplete="off"></label>
+  <label>Your Hazel Unity ID <input id="f-UNITY" placeholder="your Unity ID" autocomplete="off"></label>
+  <label>toytalk folder on your Mac <input id="f-REPO" placeholder="~/Documents/ToyTalk/toytalk" autocomplete="off"></label>
+  <label>Server's commit <small>from step 7</small> <input id="f-HEAD" placeholder="long commit from git rev-parse HEAD" autocomplete="off"></label>
+  <label>GPU job <small>from step 1</small> <input id="f-JOB" placeholder="job number" autocomplete="off"></label>
+  <label>GPU node <small>from step 12</small> <input id="f-NODE" placeholder="e.g. gpu11" autocomplete="off"></label>
+</section>
+
+<div class="progress" aria-live="polite"><div class="bar"><div id="bar-fill"></div></div><span id="progress-text"></span></div>
+
+<div class="layout">
+  <nav class="steplist" aria-label="Steps"><ol id="steplist"></ol></nav>
+  <main id="step" tabindex="-1"></main>
+</div>
+
+<section class="later" id="later" aria-label="Later"></section>
+
+<footer class="foot">
+  <button type="button" id="copy-notes" class="small">Copy my notes</button>
+  <button type="button" id="reset" class="small danger">Start a new run</button>
+  <p>Two terminals: <span class="where mac">Mac</span> is your Mac's Terminal, where the prompt has your name. <span class="where server">Server</span> is the AWS console's browser tab, where the prompt starts with ubuntu@ip. Read the prompt before every paste.</p>
+  <p>Never run <code>--clean</code>, <code>down -v</code> or any <code>prune --volumes</code> on a server. Never paste a password or key into chat, a message or git.</p>
+</footer>
+
+<script src="steps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
